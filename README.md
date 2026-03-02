@@ -1,170 +1,163 @@
-⚡ Energy Consumption Prediction
+# ⚡ Energy Consumption Prediction
 
 Predicting building energy consumption using Linear Regression and XGBoost.
 
-📌 Project Overview
+---
 
-In this project, we analyze a building energy consumption dataset and build regression models to predict Energy Consumption based on:
+## 📌 Project Overview
 
-Square Footage
-
-Number of Occupants
-
-Appliances Used
-
-Building Type
-
-Day of Week
+In this project, we analyze a building energy consumption dataset and build regression models to predict **Energy Consumption** based on several building-related features.
 
 We compare:
 
-Linear Regression (with & without scaling)
+- Linear Regression (with & without scaling)
+- XGBoost (base & tuned with GridSearch)
 
-XGBoost (base & tuned with GridSearch)
+---
 
-📂 Dataset
+## 📂 Dataset
 
-Dataset source:
-Kaggle – Energy Consumption Dataset (Linear Regression)
+Source:  
+Kaggle – Energy Consumption Dataset (Linear Regression)  
+https://www.kaggle.com/datasets/govindaramsriram/energy-consumption-dataset-linear-regression
 
-Target Variable:
+### 🎯 Target Variable
+- `Energy Consumption`
 
-Energy Consumption
+### 📊 Features
+- `Square Footage`
+- `Number of Occupants`
+- `Appliances Used`
+- `Building Type`
+- `Day of Week`
 
-Features:
+Dataset Size:
+- 100 samples
+- 7 columns
 
-Square Footage
+---
 
-Number of Occupants
-
-Appliances Used
-
-Building Type
-
-Day of Week
-
-Dataset size:
-
-100 samples
-
-7 columns
-
-🔎 Exploratory Data Analysis (EDA)
+## 🔎 Exploratory Data Analysis (EDA)
 
 Key findings:
 
-Square Footage has strong positive correlation with Energy Consumption (~0.72)
+- `Square Footage` shows strong positive correlation (~0.72)
+- `Number of Occupants` shows moderate correlation (~0.30)
+- `Average Temperature` has very weak correlation (~-0.08) → removed
+- Commercial & Industrial buildings consume more energy on average than Residential
+- Weekdays show slightly higher energy consumption than weekends
 
-Number of Occupants has moderate correlation (~0.30)
+---
 
-Average Temperature showed very weak correlation (~-0.08) → dropped
+## 🛠 Preprocessing
 
-Commercial & Industrial buildings consume more energy on average than Residential
+- Dropped `Average Temperature`
+- One-hot encoding for `Building Type`
+- Binary encoding for `Day of Week`
+- Train-test split (80/20)
+- Standard scaling applied to numerical features (for scaled linear model)
 
-Weekdays show slightly higher energy consumption than weekends
+---
 
-🛠 Preprocessing
+## 🤖 Models & Results
 
-Dropped Average Temperature
+### 1️⃣ Linear Regression (No Scaling)
 
-One-hot encoding for Building Type
+- MAE: **35.73**
+- R²: **0.9973**
 
-Binary encoding for Day of Week
+---
 
-Train-test split (80/20)
+### 2️⃣ Linear Regression (With Scaling)
 
-Standard scaling applied only to numerical features (for scaled linear model)
+- MAE: **35.73**
+- R²: **0.9973**
 
-🤖 Models
-1️⃣ Linear Regression (No Scaling)
+> Scaling does not change performance for Linear Regression, only coefficient magnitude.
 
-MAE: 35.73
+---
 
-R²: 0.9973
+### 3️⃣ XGBoost (Base Model)
 
-2️⃣ Linear Regression (With Scaling)
+- MAE: **203.67**
+- R²: **0.9081**
 
-MAE: 35.73
+---
 
-R²: 0.9973
+### 4️⃣ XGBoost (Tuned with GridSearchCV)
 
-👉 As expected, scaling does not affect Linear Regression performance, only coefficient magnitudes.
-
-3️⃣ XGBoost (Base Model)
-
-MAE: 203.67
-
-R²: 0.9081
-
-4️⃣ XGBoost (Tuned with GridSearchCV)
-
-MAE: 123.53
-
-R²: 0.9685
+- MAE: **123.53**
+- R²: **0.9685**
 
 Hyperparameters tuned:
+- `n_estimators`
+- `max_depth`
+- `learning_rate`
+- `subsample`
+- `colsample_bytree`
 
-n_estimators
+---
 
-max_depth
+## 📊 Model Comparison
 
-learning_rate
+| Model                    | R²      | MAE     |
+|--------------------------|---------|---------|
+| Linear (no scaling)      | 0.9973  | 35.73   |
+| Linear (scaled)          | 0.9973  | 35.73   |
+| XGBoost (base)           | 0.9081  | 203.67  |
+| XGBoost (tuned)          | 0.9685  | 123.53  |
 
-subsample
+---
 
-colsample_bytree
+## 📈 Visualizations
 
-📊 Model Comparison
-Model	R²	MAE
-Linear (no scaling)	0.9973	35.73
-Linear (scaled)	0.9973	35.73
-XGBoost (base)	0.9081	203.67
-XGBoost (tuned)	0.9685	123.53
-📈 Visualization
+- Actual vs Predicted Scatter Plot
+- R² Comparison Bar Chart
+- Distribution Before/After Scaling
 
-Actual vs Predicted Scatter Plot
+---
 
-R² Comparison Bar Chart
-
-Distribution before/after scaling
-
-🧠 Key Insight
+## 🧠 Key Insight
 
 The dataset appears to follow a highly linear pattern.
+
 Linear Regression significantly outperforms XGBoost, suggesting:
 
-The underlying data generating process is strongly linear
+- The underlying data generating process is strongly linear
+- Tree-based models may overfit on small datasets (100 samples)
 
-Tree-based models may overfit on such a small dataset (100 samples)
+---
 
-🚀 Tech Stack
+## 🚀 Tech Stack
 
-Python
+- Python
+- Pandas
+- Matplotlib
+- Seaborn
+- Scikit-learn
+- XGBoost
 
-Pandas
+---
 
-Matplotlib / Seaborn
+## ⚠️ Limitations
 
-Scikit-learn
+- Very small dataset (100 samples)
+- Likely synthetic or near-deterministic structure
+- Limited feature complexity
 
-XGBoost
+---
 
-⚠️ Limitations
+## 📌 Future Improvements
 
-Very small dataset (100 samples)
+- Cross-validation for linear model
+- Regularized regression (Ridge / Lasso)
+- Feature importance analysis
+- SHAP analysis for XGBoost
+- Larger real-world dataset
 
-Synthetic or near-linear structure
+---
 
-Limited feature complexity
+## 👤 Author
 
-📌 Future Improvements
-
-Cross-validation for linear model
-
-Regularized regression (Ridge/Lasso)
-
-Feature importance analysis
-
-SHAP values for XGBoost
-
-Larger real-world dataset
+Mahdi Bek Khoshnevis  
+Data Science & Machine Learning Enthusiast
